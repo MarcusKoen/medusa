@@ -74,7 +74,7 @@ int main() {
     }
 
     f->ioff();
-    save("test_plot.png");
+    //save("test_plot.png");
     show();
 
     return 0;
