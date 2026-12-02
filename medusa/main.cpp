@@ -1,47 +1,81 @@
-#include <cstdio>
-#include <vector>
+#include <chrono>
+#include <cmath>
+#include <iomanip>
 #include <iostream>
+#include <thread>
+#include <vector>
+#include <matplot/matplot.h>
 
-// Handle cross-platform popen naming
-#ifdef _WIN32
-#define POPEN _popen
-#define PCLOSE _pclose
-#else
-#define POPEN popen
-#define PCLOSE pclose
-#endif
+using namespace matplot;
 
 int main() {
-    std::vector<double> x = {1, 2, 3, 4, 5};
-    std::vector<double> y = {2, 4, 1, 8, 5};
+    const int n = 100;
+    std::vector<double> x_all = linspace(0.0, 2.0 * pi, n);
 
-    // Open a pipe to gnuplot (-persistent keeps the window open after C++ exits)
-    FILE* gp = POPEN("gnuplot -persistent", "w");
-    if (!gp) {
-        std::cerr << "Error: Could not open Gnuplot. Ensure it is in your PATH.\n";
-        return 1;
+    auto f = figure(false);
+    f->backend()->run_command("unset warnings");
+    f->size(1600, 900);
+    f->ion(); // Interactive mode for live updates
+
+    auto ax = gca();
+    title("Matplot++ Real-Time Loop");
+    xlabel("x (radians)");
+    ylabel("Amplitude");
+    grid(on);
+
+    // Fix axis bounds up front so axes don't jump around every step
+    xlim({0.0, 2.0 * pi});
+    ylim({-1.2, 1.2});
+
+    std::vector<double> x_live, y1_live, y2_live;
+
+    auto p1 = plot(x_live, y1_live, "-o");
+    p1->line_width(2).display_name("sin(x)");
+    hold(on);
+
+    auto p2 = plot(x_live, y2_live, "--r");
+    p2->line_width(2).display_name("cos(x)");
+    hold(off);
+
+    legend();
+
+    // Header for clean numerical output
+    std::cout << std::setw(6) << "step"
+              << std::setw(14) << "x"
+              << std::setw(14) << "sin(x)"
+              << std::setw(14) << "cos(x)" << "\n";
+
+    for (int i = 0; i < n; ++i) {
+        double x_val = x_all[i];
+        double s_val = std::sin(x_val);
+        double c_val = std::cos(x_val);
+
+        // Print numerical values immediately
+        std::cout << std::setw(6) << i
+                  << std::setw(14) << std::fixed << std::setprecision(6) << x_val
+                  << std::setw(14) << s_val
+                  << std::setw(14) << c_val << "\n" << std::flush;
+
+        // Append to live series
+        x_live.push_back(x_val);
+        y1_live.push_back(s_val);
+        y2_live.push_back(c_val);
+
+        p1->x_data(x_live);
+        p1->y_data(y1_live);
+        p2->x_data(x_live);
+        p2->y_data(y2_live);
+
+        // Redraw every 5 steps (or every step for small loops)
+        if (i % 5 == 0 || i == n - 1) {
+            f->draw();
+            std::this_thread::sleep_for(std::chrono::milliseconds(30));
+        }
     }
 
-    // Configure plot appearance
-    fprintf(gp, "set title 'C++ Gnuplot Pipe Example'\n");
-    fprintf(gp, "set xlabel 'X Axis'\n");
-    fprintf(gp, "set ylabel 'Y Axis'\n");
-    fprintf(gp, "set grid\n");
-
-    // '-' tells Gnuplot to read data directly from the command stream
-    fprintf(gp, "plot '-' with linespoints title 'Data Series'\n");
-
-    // Stream the data points
-    for (size_t i = 0; i < x.size(); ++i) {
-        fprintf(gp, "%f %f\n", x[i], y[i]);
-    }
-
-    // 'e' signals the end of the inline data stream
-    fprintf(gp, "e\n");
-
-    // Flush the buffer and close the pipe
-    fflush(gp);
-    PCLOSE(gp);
+    f->ioff();
+    save("test_plot.png");
+    show();
 
     return 0;
 }
