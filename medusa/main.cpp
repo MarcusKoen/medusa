@@ -7,8 +7,10 @@
 #include <matplot/matplot.h>
 
 using namespace matplot;
-
+using namespace std;
 int main() {
+
+    /*
     const int n = 100;
     std::vector<double> x_all = linspace(0.0, 2.0 * pi, n);
 
@@ -76,6 +78,34 @@ int main() {
     f->ioff();
     //save("test_plot.png");
     show();
+*/
+
+    float stepSize = 0.5;
+
+    // How could we generalize
+    // dy/dx = f(x,y)
+    // dy/dx = 2x+y
+    // dy/dx = [2 1][x;y]
+
+    std::vector<float> Y;
+    Y.push_back(1);
+    std::vector<float> X;
+
+    int count = 1;
+    // y' = y
+    for(float i = 0; i <= 2.00; i+=stepSize)
+    {
+        X.push_back(i);
+        Y.push_back(Y[count - 1] + (stepSize * (Y[count-1])));
+        count++;
+
+    }
+
+    for(auto x: Y)
+    {
+        cout << x << endl;
+    }
+
 
     return 0;
 }
