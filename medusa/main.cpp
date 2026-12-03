@@ -87,6 +87,8 @@ int main() {
     // dy/dx = 2x+y
     // dy/dx = [2 1][x;y]
 
+    // but wait this restricts to first-order linear only, what about 2x+cos(x) + y, would have to use
+    // newton and implement symbolic library
     std::vector<float> Y;
     Y.push_back(1);
     std::vector<float> X;
@@ -106,6 +108,17 @@ int main() {
         cout << x << endl;
     }
 
+    // Quick symbolic idea
+
+    /*Read a line with expression for instance y^4 + y^2 + 2x
+     * scan through i = 0 -> n , and collect each Ax^i + By^i?
+     * or first only loop x, then after rerun for y and sum together
+     * create a 1 x i matrix for x and a 1 x i matrix for y
+     * store looped variables
+     * reconstruct and test from matrix to algebraic with string manipulation
+     *
+     *
+     * /
 
     return 0;
 }
