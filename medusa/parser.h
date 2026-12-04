@@ -1,10 +1,11 @@
 #ifndef PARSER_H
 #define PARSER_H
 
-#include <string.h>
-#include <iostream>
+#include <string>
 #include <cmath>
-
+#include <stdexcept>
+#include <cmath>
+#include <cctype>
 class Parser {
 public:
     Parser(const std::string& src, double xVal, double yVal);

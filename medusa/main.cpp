@@ -3,6 +3,7 @@
 #include <vector>
 #include <matplot/matplot.h>
 #include "parser.h"
+#include "ivp.h"
 
 using namespace matplot;
 using namespace std;
@@ -14,21 +15,7 @@ using namespace std;
  */
 
 
-void simpleEuler(std::vector<double> &X, std::vector<double> &Y, double x0
-                                , double xEnd, double stepSize, std::string expr)
-{
-    int steps = static_cast<int>(std::round((xEnd - x0) / stepSize));
-    for (int k = 0; k <= steps; ++k) {
-        double curX = x0 + k * stepSize;
-        X.push_back(curX);
-        if (k < steps) {
-            double curY = Y.back();
-            double slope = Parser(expr, curX, curY).parse();
-            Y.push_back(curY + stepSize * slope);
-        }
-    }
 
-}
 int main() {
 
     /*DONT OUTPUT WHILE IN EULER FUNCTION, RETURN THE FULL VECTOR THEN PRINT
@@ -53,7 +40,7 @@ int main() {
     Y.push_back(-1.0);
 
 
-    simpleEuler(X, Y, x0, xEnd, stepSize, expr);
+    IVP:simpleEuler(X, Y, x0, xEnd, stepSize, expr);
 
     for(auto x: Y)
         cout << x << endl;
