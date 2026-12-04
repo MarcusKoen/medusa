@@ -6,7 +6,8 @@
 #include <cmath>
 #include "parser.h"
 
-
+void modifiedEuler(std::vector<double> &X, std::vector<double> &Y, double x0
+                   , double xEnd, double stepSize, std::string expr);
 void simpleEuler(std::vector<double> &X, std::vector<double> &Y, double x0
                  , double xEnd, double stepSize, std::string expr);
 

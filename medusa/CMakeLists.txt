@@ -7,7 +7,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 find_package(Matplot++ REQUIRED)
 add_executable(medusa main.cpp
     ivp.h ivp.cpp
-    parser.h parser.cpp)
+    parser.h parser.cpp
+    plot.h plot.cpp)
 
 include(GNUInstallDirs)
 target_link_libraries(medusa PUBLIC Matplot++::matplot)
