@@ -27,18 +27,16 @@ int main() {
     std::getline(std::cin, expr);
 */
     double x0 = 0.0;
-    double xEnd = 0.4;
-    double stepSize = 0.1;
+    double xEnd = 0.5;
+    double stepSize = 0.25;
 
     std::vector<double> X;
     std::vector<double> Y;
-    Y.push_back(-1.0);
+    Y.push_back(1.0);
     X.push_back(0);
-    std::string expr = "-2*x-y";
-    simpleEuler(X, Y, x0, xEnd, stepSize, expr);
+    std::string expr = "x+y^2";
 
-    double curX, curY;
-
+    modifiedEuler(X, Y, x0, xEnd, stepSize, expr);
 
 
 
@@ -46,6 +44,17 @@ int main() {
         cout << x << endl;
     for(auto x: X)
         cout << x << endl;
+
+    /*
+    simpleEuler(X, Y, x0, xEnd, stepSize, expr);
+
+
+
+    for(auto x: Y)
+        cout << x << endl;
+    for(auto x: X)
+        cout << x << endl;
+*/
     /*
     int steps = static_cast<int>(std::round((xEnd - x0) / stepSize));
     for (int k = 0; k <= steps; ++k) {
@@ -58,7 +67,7 @@ int main() {
         }
     }
 */
-   // mPlot(X, Y);
+    //mPlot(X, Y);
    // truePlot("2*x");
   //  cout << Parser("2*x",2,0).parse();
 
