@@ -32,3 +32,13 @@ Add:
 find_package(Matplot++ REQUIRED)
 target_link_libraries(<project> PUBLIC Matplot++::matplot)
 ```
+
+# Numerical Methods
+
+# One Variable Solutions
+1. Bisection Method
+2. Fixed-point Method
+3. Newton's Method and Extentions
+# IVP Problems for ODE's
+1. Euler's Method
+2. Runge-Kutta Methods

@@ -1,0 +1,31 @@
+#ifndef PARSER_H
+#define PARSER_H
+
+#include <string.h>
+#include <iostream>
+#include <cmath>
+
+class Parser {
+public:
+    Parser(const std::string& src, double xVal, double yVal);
+    double parse();
+
+private:
+    const std::string& s;
+    size_t pos;
+    double x;
+    double y;
+
+    void skipWs();
+
+    // Addition and subtraction (lowest precedence)
+    double parseExpr();
+    // Multiplication and division
+    double parseTerm();
+    // Exponentiation (right-associative: 2^3^2 == 2^(3^2))
+    double parsePower();
+    // Unary plus/minus
+    double parseUnary();
+    double parsePrimary();
+};
+#endif // PARSER_H
