@@ -38,35 +38,18 @@ int main() {
 
     modifiedEuler(X, Y, x0, xEnd, stepSize, expr);
 
-
-
-    for(auto x: Y)
-        cout << x << endl;
-    for(auto x: X)
-        cout << x << endl;
-
-    /*
-    simpleEuler(X, Y, x0, xEnd, stepSize, expr);
-
-
+    /* Insane IDEA, enter DE, go for recognize type,method
+     * bench
+     *
+     *
+     * */
 
     for(auto x: Y)
         cout << x << endl;
     for(auto x: X)
         cout << x << endl;
-*/
-    /*
-    int steps = static_cast<int>(std::round((xEnd - x0) / stepSize));
-    for (int k = 0; k <= steps; ++k) {
-        double curX = x0 + k * stepSize;
-        X.push_back(curX);
-        if (k < steps) {
-            double curY = Y.back();
-            double slope = Parser(expr, curX, curY).parse();
-            Y.push_back(curY + stepSize * slope);
-        }
-    }
-*/
+
+
     //mPlot(X, Y);
    // truePlot("2*x");
   //  cout << Parser("2*x",2,0).parse();
