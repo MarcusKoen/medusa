@@ -28,5 +28,6 @@ private:
     // Unary plus/minus
     double parseUnary();
     double parsePrimary();
+    double parseTrig();
 };
 #endif // PARSER_H

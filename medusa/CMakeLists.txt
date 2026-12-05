@@ -8,7 +8,8 @@ find_package(Matplot++ REQUIRED)
 add_executable(medusa main.cpp
     ivp.h ivp.cpp
     parser.h parser.cpp
-    plot.h plot.cpp)
+    plot.h plot.cpp
+    differentiation.h differentiation.cpp)
 
 include(GNUInstallDirs)
 target_link_libraries(medusa PUBLIC Matplot++::matplot)

@@ -4,6 +4,7 @@
 #include "parser.h"
 #include "ivp.h"
 #include "plot.h"
+#include "differentiation.h"
 
 using namespace std;
 
@@ -28,21 +29,34 @@ int main() {
 */
     double x0 = 0.0;
     double xEnd = 0.5;
-    double stepSize = 0.25;
+    double stepSize = 0.1;
 
     std::vector<double> X;
     std::vector<double> Y;
-    Y.push_back(1.0);
-    X.push_back(0);
-    std::string expr = "x+y^2";
+   // std::vector<double> S;
 
-    modifiedEuler(X, Y, x0, xEnd, stepSize, expr);
+    //Y.push_back(1.0);
+    //X.push_back(0);
+    std::string expr = "x^2";
 
-    /* Insane IDEA, enter DE, go for recognize type,method
-     * bench
-     *
-     *
-     * */
+
+    //n = 4
+
+    double  S = 0;
+
+    int count = 0;
+
+    //n = 8
+    //h = 1
+    //h=(b-a)/n = 8/8
+
+    int lowerBound = 0;
+    int upperBound = 10;
+    int n = 5;
+    int h=(upperBound - lowerBound)/n;
+
+
+
 
     for(auto x: Y)
         cout << x << endl;

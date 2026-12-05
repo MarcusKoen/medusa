@@ -73,6 +73,11 @@ double Parser::parse()
         return base;
     }
 
+    double Parser::parseTrig()
+    {
+
+    }
+
     // Unary plus/minus
     double Parser::parseUnary() {
         skipWs();
@@ -84,11 +89,17 @@ double Parser::parse()
             ++pos;
             return -parseUnary();
         }
+       /* // New exponential condition
+        if (pos < s.size() && s[pos] == 'e')
+        {
+            ++pos;
+        }*/
         return parsePrimary();
     }
 
     // Numbers, variables x and y, and parenthesized subexpressions
     double Parser::parsePrimary() {
+        bool expFlag = false;
         skipWs();
         if (pos >= s.size()) {
             throw std::runtime_error("Unexpected end of expression");
@@ -104,6 +115,7 @@ double Parser::parse()
             ++pos;
             return val;
         }
+
 
         if (s[pos] == 'x' || s[pos] == 'X') {
             ++pos;

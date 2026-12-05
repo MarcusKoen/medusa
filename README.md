@@ -35,35 +35,29 @@ target_link_libraries(<project> PUBLIC Matplot++::matplot)
 
 # Numerical Methods
 
-# One Variable Solutions
+# TODO: One Variable Solutions
 1. Bisection Method
 2. Fixed-point Method
 3. Newton's Method and Extentions
 # IVP Problems for ODE's
-1. Simple Euler's Method
+1. Simple Euler's (Implemented) Method
 2. Improved Euler's Method
 2. Runge-Kutta Methods
 
-SOd
-1
-1.25
-1.70312
-2.55328
-0
-0.25
-0.5
-0.75
+# f = 2x+xy+cos(x)
+Expr(f)
+
+Term(f)
+
+Power(f)
+
+Unary(f)
+
+Primary(f)
+x^2|1.5 = 2.25
+2x|1.5 = 3
+
+h=0.1
 
 
-14:02:25: Starting /home/marcus/Documents/APM/medusa/build/Desktop_Qt_6_12_0_Debug/medusa...
-Predict for: 0 = -0.9
-Correct for: 0 = -0.865
-Predict for: 0.1 = -0.7985
-Correct for: 0.1 = -0.7619
-Predict for: 0.2 = -0.72571
-Correct for: 0.2 = -0.686234
-Predict for: 0.3 = -0.677611
-Correct for: 0.3 = -0.634161
-Predict for: 0.4 = -0.650745
-Correct for: 0.4 = -0.602379
--1
+
