@@ -5,7 +5,7 @@
 #include "ivp.h"
 #include "plot.h"
 #include "differentiation.h"
-
+#include "integration.h"
 using namespace std;
 
 
@@ -55,6 +55,7 @@ int main() {
     int n = 5;
     int h=(upperBound - lowerBound)/n;
 
+    cout << midpointInt("((1)/(1+x^2))", 1, 2,4);
 
 
 
