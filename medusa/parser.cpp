@@ -73,10 +73,7 @@ double Parser::parse()
         return base;
     }
 
-    double Parser::parseTrig()
-    {
 
-    }
 
     // Unary plus/minus
     double Parser::parseUnary() {
@@ -89,11 +86,7 @@ double Parser::parse()
             ++pos;
             return -parseUnary();
         }
-       /* // New exponential condition
-        if (pos < s.size() && s[pos] == 'e')
-        {
-            ++pos;
-        }*/
+
         return parsePrimary();
     }
 
@@ -116,6 +109,12 @@ double Parser::parse()
             return val;
         }
 
+
+        if (s[pos] == 'e')
+        {
+            ++pos;
+            return std::exp(1.0);
+        }
 
         if (s[pos] == 'x' || s[pos] == 'X') {
             ++pos;

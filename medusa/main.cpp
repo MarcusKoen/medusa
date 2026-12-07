@@ -6,6 +6,7 @@
 #include "plot.h"
 #include "differentiation.h"
 #include "integration.h"
+#include "unit_tests.h"
 using namespace std;
 
 
@@ -37,25 +38,8 @@ int main() {
 
     //Y.push_back(1.0);
     //X.push_back(0);
-    std::string expr = "x^2";
-
-
-    //n = 4
-
-    double  S = 0;
-
-    int count = 0;
-
-    //n = 8
-    //h = 1
-    //h=(b-a)/n = 8/8
-
-    int lowerBound = 0;
-    int upperBound = 10;
-    int n = 5;
-    int h=(upperBound - lowerBound)/n;
-
-    cout << midpointInt("((1)/(1+x^2))", 1, 2,4);
+/*
+    cout << Parser("e^x", 2, 0).parse();
 
 
 
@@ -63,7 +47,8 @@ int main() {
         cout << x << endl;
     for(auto x: X)
         cout << x << endl;
-
+*/
+    testMuParse();
 
     //mPlot(X, Y);
    // truePlot("2*x");
