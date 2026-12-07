@@ -7,6 +7,7 @@
 #include "differentiation.h"
 #include "integration.h"
 #include "unit_tests.h"
+#include "solver.h"
 using namespace std;
 
 
@@ -38,16 +39,16 @@ int main() {
 
     //Y.push_back(1.0);
     //X.push_back(0);
-/*
-    cout << Parser("e^x", 2, 0).parse();
 
-
-
+//    cout << Parser("e^x", 2, 0).parse();
+// std::string expr, std::vector<double> &X, std::vector<double> &Y,
+    //double x0
+    cout << newtonMethod("x^3-4*x^2+1",X, Y, 0.5);
     for(auto x: Y)
         cout << x << endl;
     for(auto x: X)
         cout << x << endl;
-*/
+
     testMuParse();
 
     //mPlot(X, Y);

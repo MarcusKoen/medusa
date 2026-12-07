@@ -23,6 +23,8 @@ add_executable(medusa
     differentiation.h differentiation.cpp
     integration.h integration.cpp
     unit_tests.h unit_tests.cpp
+    solver.h solver.cpp
+
 )
 
 target_link_libraries(medusa
