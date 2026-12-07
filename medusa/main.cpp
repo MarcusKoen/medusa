@@ -43,13 +43,13 @@ int main() {
 //    cout << Parser("e^x", 2, 0).parse();
 // std::string expr, std::vector<double> &X, std::vector<double> &Y,
     //double x0
-    cout << newtonMethod("x^3-4*x^2+1",X, Y, 0.5);
+    cout << newtonMethod("x^3-4*x^2+1",X, Y, 0.5, 1);
+    /*
     for(auto x: Y)
         cout << x << endl;
     for(auto x: X)
         cout << x << endl;
-
-    testMuParse();
+*/
 
     //mPlot(X, Y);
    // truePlot("2*x");

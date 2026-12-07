@@ -6,9 +6,15 @@
 #include "differentiation.h"
 #include "parser.h"
 
-
+/* Bisection Method
+ * Fixed-Point Iteration
+ * Newton's Method
+ * Secant Method
+ *
+  * */
 double newtonMethod(std::string expr, std::vector<double> &X, std::vector<double> &Y,
-                    double x0);
+                    double x0, int iterations);
 
-
+double secantMethod(std::string expr, std::vector<double> &X, std::vector<double> &Y,
+                    double x0, int iterations);
 #endif // SOLVER_H
