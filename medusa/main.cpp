@@ -43,13 +43,20 @@ int main() {
 //    cout << Parser("e^x", 2, 0).parse();
 // std::string expr, std::vector<double> &X, std::vector<double> &Y,
     //double x0
-    cout << newtonMethod("x^3-4*x^2+1",X, Y, 0.5, 1);
+    //cout << newtonMethod("x^3-4*x^2+1",X, Y, 0.5, 1);
+
     /*
     for(auto x: Y)
         cout << x << endl;
     for(auto x: X)
         cout << x << endl;
 */
+
+    cout << forwardDiff("x*(e^x)", 0.1, 2.0) << endl;
+    cout << forwardDiff3("x*(e^x)", 0.01, 2.0) << endl;
+    cout << centralDiff3("x*(e^x)", 0.01, 2.0) << endl;
+    cout << backwardDiff3("x*(e^x)", 0.01, 2.0) << endl;
+    // cout << Parser("x*(e^x)", 2.0, 0).parse() << endl;
 
     //mPlot(X, Y);
    // truePlot("2*x");

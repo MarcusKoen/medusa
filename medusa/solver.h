@@ -14,7 +14,8 @@
   * */
 double newtonMethod(std::string expr, std::vector<double> &X, std::vector<double> &Y,
                     double x0, int iterations);
-
+/*
 double secantMethod(std::string expr, std::vector<double> &X, std::vector<double> &Y,
-                    double x0, int iterations);
+                    double x0, double x1, int iterations);
+*/
 #endif // SOLVER_H
