@@ -2,6 +2,7 @@
 #define DIFFERENTIATION_H
 #include <string>
 #include "parser.h"
+#include "muParser.h"
 double forwardDiff(std::string expr, double stepSize, double x);
 double centralDiff(std::string expr, double stepSize, double x);
 double backwardDiff(std::string expr, double stepSize, double x);

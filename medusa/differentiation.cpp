@@ -2,6 +2,8 @@
 
 double forwardDiff(std::string expr, double stepSize, double x)
 {
+    //This one
+
 
     return (Parser(expr, x+stepSize, 0).parse() - Parser(expr, x, 0).parse())/stepSize;
 

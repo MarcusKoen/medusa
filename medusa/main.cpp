@@ -23,43 +23,28 @@ int main() {
      * */
 
 
-
-/*
-    std::string expr;
-    std::cout << "Enter y' = ";
-    std::getline(std::cin, expr);
-*/
     double x0 = 0.0;
     double xEnd = 0.5;
     double stepSize = 0.1;
 
     std::vector<double> X;
     std::vector<double> Y;
-   // std::vector<double> S;
+    X.push_back(0);
+    Y.push_back(-1);
 
-    //Y.push_back(1.0);
-    //X.push_back(0);
+   // modifiedEuler(X, Y, 0, 0.5,0.1, "-2*x-y");
 
-//    cout << Parser("e^x", 2, 0).parse();
-// std::string expr, std::vector<double> &X, std::vector<double> &Y,
-    //double x0
-    //cout << newtonMethod("x^3-4*x^2+1",X, Y, 0.5, 1);
+    newtonMethod("-sin(x)-1", X, Y, pi/4, 8);
 
-    /*
-    for(auto x: Y)
-        cout << x << endl;
+
+   // for(auto x: Y)
+    //    cout << x << endl;
     for(auto x: X)
         cout << x << endl;
-*/
 
-    cout << forwardDiff("x*(e^x)", 0.1, 2.0) << endl;
-    cout << forwardDiff3("x*(e^x)", 0.01, 2.0) << endl;
-    cout << centralDiff3("x*(e^x)", 0.01, 2.0) << endl;
-    cout << backwardDiff3("x*(e^x)", 0.01, 2.0) << endl;
-    // cout << Parser("x*(e^x)", 2.0, 0).parse() << endl;
 
-    //mPlot(X, Y);
-   // truePlot("2*x");
-  //  cout << Parser("2*x",2,0).parse();
+    //modifiedEuler(X, Y, 0, )
+    //("", 0.1, 2.0) << endl;
+
 
 }

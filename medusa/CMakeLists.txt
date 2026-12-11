@@ -24,6 +24,7 @@ add_executable(medusa
     integration.h integration.cpp
     unit_tests.h unit_tests.cpp
     solver.h solver.cpp
+    bvp.h bvp.cpp
 
 )
 

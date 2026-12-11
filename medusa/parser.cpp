@@ -92,7 +92,6 @@ double Parser::parse()
 
     // Numbers, variables x and y, and parenthesized subexpressions
     double Parser::parsePrimary() {
-        bool expFlag = false;
         skipWs();
         if (pos >= s.size()) {
             throw std::runtime_error("Unexpected end of expression");
@@ -109,27 +108,54 @@ double Parser::parse()
             return val;
         }
 
+        // Identifiers: variables, constants, and functions
+        if (std::isalpha(static_cast<unsigned char>(s[pos])) || s[pos] == '_') {
+            size_t start = pos;
+            while (pos < s.size() &&
+                   (std::isalnum(static_cast<unsigned char>(s[pos])) || s[pos] == '_')) {
+                ++pos;
+            }
+            std::string ident = s.substr(start, pos - start);
 
-        if (s[pos] == 'e')
-        {
-            ++pos;
-            return std::exp(1.0);
-        }
+            // Normalize to lowercase for case-insensitive matching
+            for (char& ch : ident) {
+                ch = static_cast<char>(std::tolower(static_cast<unsigned char>(ch)));
+            }
 
-        if (s[pos] == 'x' || s[pos] == 'X') {
-            ++pos;
-            return x;
-        }
-        if (s[pos] == 'y' || s[pos] == 'Y') {
-            ++pos;
-            return y;
+            if (ident == "x") return x;
+            if (ident == "y") return y;
+            if (ident == "e") return std::exp(1.0);
+            if (ident == "pi") return std::acos(-1.0); // or std::numbers::pi in C++20 (<numbers>)
+
+            // Functions expect an argument (e.g., sin(x), cos(2*pi*x), tan(-y))
+            double arg = parseUnary();
+
+            if (ident == "sin")  return std::sin(arg);
+            if (ident == "cos")  return std::cos(arg);
+            if (ident == "tan")  return std::tan(arg);
+            if (ident == "asin") return std::asin(arg);
+            if (ident == "acos") return std::acos(arg);
+            if (ident == "atan") return std::atan(arg);
+            if (ident == "sinh") return std::sinh(arg);
+            if (ident == "cosh") return std::cosh(arg);
+            if (ident == "tanh") return std::tanh(arg);
+
+            throw std::runtime_error("Unknown identifier: " + ident);
         }
 
         if (std::isdigit(static_cast<unsigned char>(s[pos])) || s[pos] == '.') {
             size_t start = pos;
-            while (pos < s.size() &&
-                   (std::isdigit(static_cast<unsigned char>(s[pos])) || s[pos] == '.')) {
-                ++pos;
+            bool seenDot = false;
+            while (pos < s.size()) {
+                unsigned char ch = static_cast<unsigned char>(s[pos]);
+                if (std::isdigit(ch)) {
+                    ++pos;
+                } else if (s[pos] == '.' && !seenDot) {
+                    seenDot = true;
+                    ++pos;
+                } else {
+                    break;
+                }
             }
             return std::stod(s.substr(start, pos - start));
         }
