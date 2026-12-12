@@ -34,14 +34,14 @@ int main() {
 
    // modifiedEuler(X, Y, 0, 0.5,0.1, "-2*x-y");
 
-    newtonMethod("-sin(x)-1", X, Y, pi/4, 8);
+    cout << newtonMethod("x^3+4*x^2-10",1, 13,0);
+/*
 
-
-   // for(auto x: Y)
-    //    cout << x << endl;
+    for(auto x: Y)
+        cout << x << endl;
     for(auto x: X)
         cout << x << endl;
-
+*/
 
     //modifiedEuler(X, Y, 0, )
     //("", 0.1, 2.0) << endl;

@@ -1,11 +1,19 @@
 #include "solver.h"
 
-double newtonMethod(std::string expr, std::vector<double> &X, std::vector<double> &Y,
-                    double x0, int iterations)
+double newtonMethod(std::string expr, double xInitial, int maxIterations, double tolerance)
 {
-    X.push_back(x0);
+    /*
+     *
+    std::vector<double> X;
+    std::vector<double> Y;
+*/
 
-    for(int i=1; i<= iterations; i++)
+    std::vector<double> X;
+    std::vector<double> Y;
+
+    X.push_back(xInitial);
+
+    for(int i=1; i<= maxIterations; i++)
     {
         X.push_back(X.back()-((Parser(expr, X.back(), 0).parse())/(centralDiff(expr, 0.1, X.back()))));
     }
