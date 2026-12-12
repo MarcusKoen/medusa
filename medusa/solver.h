@@ -14,10 +14,16 @@
   * */
 
 // REFACTORED DEF
-double newtonMethod(std::string expr, double xInitial, int maxIterations, double tolerance);
+
+//int maxIterations , double tolerance are OPTIONAL with default values
+double newtonMethod(std::string expr, double xInitial,int maxIterations = 100, double tolerance = 0.0001);
+
 /* OLD DEF
 double newtonMethod(std::string expr, std::vector<double> &X, std::vector<double> &Y,
                     double x0, int iterations);
+
+double newtonMethod(std::string expr, double xInitial, int maxIterations, double tolerance);
+
 
 */
 /*

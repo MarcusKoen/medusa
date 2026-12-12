@@ -8,7 +8,7 @@
 #include <cctype>
 class Parser {
 public:
-    Parser(const std::string& src, double xVal, double yVal);
+    Parser(const std::string& src, double xVal, double yVal = 0);
     double parse();
 
 private:
