@@ -1,5 +1,42 @@
 #include "solver.h"
 
+double bisectionMethod(std::string expr, double a, double b, int maxIterations, double tolerance)
+{
+
+    double FP;
+    double FA;
+    double p = 0;
+    FA = (Parser(expr, a).parse());
+
+
+    for(int i = 1; i <= maxIterations; i++)
+    {
+
+        p = a+((b-a)/2);
+        FP = Parser(expr, p).parse();
+
+        if(FP == 0 || ((b-a)/2) < tolerance)
+        {
+            return p;
+        }
+
+        if(FA * FP > 0)
+        {
+            a = p;
+            FA = FP;
+        }
+        else
+            b = p;
+
+    }
+
+    return p;
+
+
+}
+
+
+
 double newtonMethod(std::string expr, double xInitial,int maxIterations , double tolerance )
 {
 

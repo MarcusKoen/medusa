@@ -25,8 +25,8 @@ int main() {
 
 
 
-   // cout << newtonMethod("x^3+4*x^2-10",1, 13,0);
-    cout <<  newtonMethod("x^3 + 4*x^2", 5)<< endl;
+    cout << newtonMethod("x^3+4*x^2-10",1) << endl;
+    cout <<  bisectionMethod("x^3+4*x^2-10", 1, 2) << endl;
 
 
 
