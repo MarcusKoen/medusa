@@ -26,7 +26,7 @@ int main() {
 
 
    // cout << newtonMethod("x^3+4*x^2-10",1, 13,0);
-    cout << newtonMethod("x-0.8-0.2*sin(x)",0.1);
+    cout <<  newtonMethod("x^3 + 4*x^2", 5)<< endl;
 
 
 
