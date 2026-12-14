@@ -3,8 +3,8 @@
 double bisectionMethod(std::string expr, double a, double b, int maxIterations, double tolerance)
 {
 
-    double FP;
-    double FA;
+    double FP = 0;
+    double FA = 0;
     double p = 0;
     FA = (Parser(expr, a).parse());
 

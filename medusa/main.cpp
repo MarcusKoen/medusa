@@ -25,8 +25,11 @@ int main() {
 
 
 
-    cout << newtonMethod("x^3+4*x^2-10",1) << endl;
-    cout <<  bisectionMethod("x^3+4*x^2-10", 1, 2) << endl;
+    double accuracy = 0;
+
+    //accuracy = std::abs(newtonMethod("x^3+4*x^2-10",1) - Parser("x^3+4*x^2-10").parse())
+    cout <<  bisectionMethod("x^3+4*x^2-10", 1, 2,13) << endl;
+    cout << Parser("x^3+4*x^2-10",  bisectionMethod("x^3+4*x^2-10", 1, 2, 13)).parse()<< endl;
 
 
 
